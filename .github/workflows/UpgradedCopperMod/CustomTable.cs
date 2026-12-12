@@ -12,7 +12,7 @@ namespace Game
 
     public override int[] HandledBlocks
     {
-        get { return new int[] { SoulTableBlock.Index }; }
+        get { return new int[] { BlocksManager.FindBlockByTypeName("SoulTableBlock", true).BlockIndex }; }
     }
 
     public override void Load(ValuesDictionary valuesDictionary)
@@ -183,8 +183,9 @@ LoadContents(this, node);
                     int value = GetSlotValue(slotIndex);
                     if (value != 0 && GetSlotCount(slotIndex) > 0)
                     {
-                        m_matchedIngredients[x + y * RecipeGridWidth] = CraftingRecipesManager.EncodeIngredient(
-                            Terrain.ExtractContents(value), Terrain.ExtractData(value));
+                        string craftingId = BlocksManager.Blocks[Terrain.ExtractContents(value)].GetCraftingId(value);
+int data = Terrain.ExtractData(value);
+m_matchedIngredients[x + y * RecipeGridWidth] = craftingId + ":" + data.ToString();
                     }
                 }
             }
