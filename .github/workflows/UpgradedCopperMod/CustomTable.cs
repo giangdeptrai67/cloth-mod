@@ -48,8 +48,8 @@ namespace Game
         public SoulTableWidget(IInventory inventory, ComponentSoulTable component)
         {
             m_component = component;
-            WidgetsManager.LoadWidgetContents(this, this, ContentManager.Get<XElement>("Widgets/SoulTableWidget"));
-
+            XElement node = ContentManager.Get<XElement>("Widgets/SoulTableWidget");
+LoadContents(this, node);
             GridPanelWidget inventoryGrid = Children.Find<GridPanelWidget>("InventoryGrid");
             GridPanelWidget craftingGrid = Children.Find<GridPanelWidget>("CraftingGrid");
             InventorySlotWidget resultSlot = Children.Find<InventorySlotWidget>("CraftingResultSlot");
