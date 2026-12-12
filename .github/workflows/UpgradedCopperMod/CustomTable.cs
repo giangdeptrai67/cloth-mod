@@ -6,16 +6,20 @@ using TemplatesDatabase;
 
 namespace Game
 {
-    public class SubsystemSoulTableBlockBehavior : SubsystemInventoryBlockBehavior<ComponentSoulTable>
-    {
-        public override int[] HandledBlocks
-        {
-            get { return new int[] { SoulTableBlock.Index }; }
-        }
+    public class SubsystemSoulTableBlockBehavior : SubsystemBlockBehavior
+{
+    SubsystemBlockEntities m_subsystemBlockEntities;
 
-        public SubsystemSoulTableBlockBehavior() : base("SoulTable")
-        {
-        }
+    public override int[] HandledBlocks
+    {
+        get { return new int[] { SoulTableBlock.Index }; }
+    }
+
+    public override void Load(ValuesDictionary valuesDictionary)
+    {
+        base.Load(valuesDictionary);
+        m_subsystemBlockEntities = Project.FindSubsystem<SubsystemBlockEntities>(true);
+    }
 
         public override bool OnInteract(TerrainRaycastResult raycastResult, ComponentMiner componentMiner)
         {
