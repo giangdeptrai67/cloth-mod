@@ -12,7 +12,7 @@ namespace Game
 
     public override int[] HandledBlocks
     {
-        get { return new int[] { BlocksManager.FindBlockByTypeName("SoulTableBlock", true).BlockIndex }; }
+        BlocksManager.GetBlock("SoulTableBlock", true).BlockIndex
     }
 
     public override void Load(ValuesDictionary valuesDictionary)
