@@ -1,9 +1,28 @@
-<Database xmlns="runtime-namespace:Game">
-  <EntityTemplate Name="SoulTable" Guid="6955d8d9-7cbc-473d-9773-1387c748f566">
-    <MemberComponentTemplate Name="BlockEntity" Guid="a1e40beb-68da-4878-9d62-7c656a0f7ed1" InheritanceParent="BlockEntity"/>
-    <MemberComponentTemplate Name="SoulTable" Guid="99c802c1-b776-4629-9223-3fc9b64d0bfb" Class="Game.ComponentSoulTable">
-      <MemberParameter Name="SlotsCount" Type="int" Value="11"/>
-    </MemberComponentTemplate>
-  </EntityTemplate>
-  <SubsystemTemplate Name="SoulTableBlockBehavior" Guid="29faca7f-e453-46c1-8318-36811f09d4ac" Class="Game.SubsystemSoulTableBlockBehavior"/>
+<Database>
+  <Folder Name="Entities" Guid="5fcdf35f-7001-442c-883e-e0502b15d291">
+    <EntityTemplate Name="SoulTable" Guid="d6ce01e9-08e3-4d4c-899c-80d5b20230fd">
+      <MemberComponentTemplate Name="BlockEntity" Guid="2526bd20-0378-4f60-b49a-cfbdf9a53842" InheritanceParent="09a85cba-d94e-41b8-9497-f20ed942c17e" />
+      <MemberComponentTemplate Name="SoulTable" Guid="d0951da5-8dc2-4f6e-8afc-06fa18cf4cec" InheritanceParent="788ddc93-85af-4a62-bc47-cee90839f93b">
+        <Parameter Name="SlotsCount" Guid="a25b4ca9-9c17-4a98-89d7-41ee245eac3d" Value="11" Type="int" />
+      </MemberComponentTemplate>
+    </EntityTemplate>
+  </Folder>
+  <Folder Name="Components" Guid="766da18a-636a-4a88-803c-4462aed106f3">
+    <ComponentTemplate Name="SoulTable" Description="Soul table inventory" Guid="788ddc93-85af-4a62-bc47-cee90839f93b" InheritanceParent="81a44c6a-c30a-4f53-8d64-0c30aabab8f9">
+      <Parameter Name="SlotsCount" Guid="33753367-d84d-42c2-80d2-4a7151b51680" Value="11" Type="int" />
+      <Parameter Name="Class" Guid="7e72af81-2d48-48a0-8471-385849b8152e" Value="Game.ComponentSoulTable" Type="string" />
+    </ComponentTemplate>
+  </Folder>
+  <Folder Name="Subsystems" Guid="75acb50b-fb75-4c85-af38-a0fb51a9eb90">
+    <Folder Name="BlockBehaviors" Guid="00c97f0f-731e-481c-9909-eae9cc5ee940">
+      <SubsystemTemplate Name="SoulTableBlockBehavior" Guid="458ee6d4-ae03-4144-8abb-088b6a4324e5" InheritanceParent="fefb9590-4972-4893-b02a-76063611b745">
+        <Parameter Name="Class" Guid="d9fe0e8c-67dc-4e62-991e-e2b626365240" Value="Game.SubsystemSoulTableBlockBehavior" Type="string" />
+      </SubsystemTemplate>
+    </Folder>
+  </Folder>
+  <Folder Name="Abstract" Guid="c6ba6a30-5042-4d3d-9bea-199cd4acc3fa">
+    <ProjectTemplate Name="Project" Guid="85023bf8-1c90-4dd1-9442-e6c13691d078">
+      <MemberSubsystemTemplate Name="SoulTableBlockBehavior" Guid="53544eae-77c5-4430-9e13-5262b816c427" InheritanceParent="458ee6d4-ae03-4144-8abb-088b6a4324e5" />
+    </ProjectTemplate>
+  </Folder>
 </Database>
