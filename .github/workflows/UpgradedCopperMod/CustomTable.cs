@@ -11,10 +11,12 @@ namespace Game
     SubsystemBlockEntities m_subsystemBlockEntities;
 
     public override int[] HandledBlocks
+{
+    get
     {
-        BlocksManager.GetBlock("SoulTableBlock", true).BlockIndex
+        return new int[] { BlocksManager.GetBlock("SoulTableBlock", true).BlockIndex };
     }
-
+}
     public override void Load(ValuesDictionary valuesDictionary)
     {
         base.Load(valuesDictionary);
