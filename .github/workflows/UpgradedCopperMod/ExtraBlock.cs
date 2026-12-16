@@ -10,6 +10,6 @@ public Texture2D m_texture;
 
         public override void Initialize() {
             base.Initialize();
-            m_texture = ContentManager.Get<Texture2D>("Textures/Extra/Block/");
+            m_texture = ContentManager.Get<Texture2D>("Textures/Block/modedoretexture");
         }
 }
