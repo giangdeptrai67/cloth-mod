@@ -3,8 +3,8 @@ using Engine;
 using Engine.Graphics;
 
 namespace Game {
-   public class SoulTableBlock : CubeBlock {}
-public Texture2D m_texture;
+   public class SoulTableBlock : CubeBlock {
+      public Texture2D m_texture;
 
         public SoulTableBlock() { }
 
@@ -12,4 +12,6 @@ public Texture2D m_texture;
             base.Initialize();
             m_texture = ContentManager.Get<Texture2D>("Textures/Block/modedoretexture");
         }
+
+   }
 }
