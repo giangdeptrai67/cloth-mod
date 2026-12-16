@@ -126,7 +126,11 @@
 },
     "SoulOfTheForestBlock:0": {
       "DisplayName": "Soul of the forest",
-      "Description": "soul of the forest, nobody knows where it came from, nobody knows what it made of, obtain by killing a Father Bear"
-}
+    "Description": "soul of the forest, nobody knows where it came from, nobody knows what it made of, obtain by killing a Father Bear"
+    },
+      "SoulTableBlock:0": {
+      "DisplayName": "Soul table",
+      "Description": "mysterious table ,used to make equipments"
+    }
 }
 }
